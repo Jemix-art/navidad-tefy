@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#170f2e">
+  <title>Para la señis Tefy :3</title>
+  <meta property="og:title" content="Para la señis Tefy :3">
+  <meta property="og:description" content="Tienes una carta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jemix-art.github.io/navidad-tefy/">
+  <meta property="og:image" content="https://jemix-art.github.io/navidad-tefy/portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un sobre color ciruela con sello dorado, para Tefy">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231643'/%3E%3Cpath d='M16 5c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13z' fill='%23ffb545'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css?v=9">
+  <link rel="stylesheet" href="barrio.css?v=8">
+  <script>document.documentElement.className = 'js apagado sellado'</script>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="vidrio" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffcf6b" />
+        <stop offset=".6" stop-color="#ff9d3c" />
+        <stop offset="1" stop-color="#f0702f" />
+      </linearGradient>
+      <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff3bd" />
+        <stop offset=".35" stop-color="#f2bd4b" />
+        <stop offset=".7" stop-color="#b9731d" />
+        <stop offset="1" stop-color="#ffd879" />
+      </linearGradient>
+      <symbol id="farol" viewBox="0 0 120 200">
+        <path d="M60 0v26" stroke="#0b0718" stroke-width="3" />
+        <path d="M48 26h24l5 12H43z" fill="#0b0718" />
+        <path d="M30 60 44 38h32l14 22z" fill="#1d1236" />
+        <path class="cristal" d="M31 60h58l9 92H22z" />
+        <path class="llama" d="M60 84c13 17 18 26 18 37a18 18 0 0 1-36 0c0-11 5-20 18-37z" />
+        <path class="nucleo" d="M60 108c6 8 8 12 8 17a8 8 0 0 1-16 0c0-5 2-9 8-17z" />
+        <path d="M31 60 22 152M89 60l9 92M60 60v18" stroke="#0b0718" stroke-width="4" fill="none" />
+        <path d="M24 58h72v6H24zM16 151h88l-6 14H22z" fill="#0b0718" />
+        <path d="M60 165v17" stroke="#0b0718" stroke-width="3" />
+        <circle cx="60" cy="186" r="4.500" fill="#0b0718" />
+      </symbol>
+      <radialGradient id="aura">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".75" />
+        <stop offset=".35" stop-color="#ffa04a" stop-opacity=".3" />
+        <stop offset="1" stop-color="#ff8a3c" stop-opacity="0" />
+      </radialGradient>
+      <g id="adorno" fill="none" stroke-linecap="round">
+        <path d="M45 62 40 150M75 62l5 88M28 90q32 9 64 0M25 121q35 10 70 0" stroke="#7a3212" stroke-width="1.300"
+          opacity=".55" />
+        <path d="M26 61h68M19 154h82M46 40h28M50 29h20" stroke="#f2bd4b" stroke-width="1.800" />
+        <path d="m60 43 1.800 4.200 4.200 1.800-4.200 1.800L60 55l-1.800-4.200L54 49l4.200-1.800z" fill="#ffd879" />
+        <path d="M60 188v7M60 193l-5 17M60 193l-2 19M60 193l2 19M60 193l5 17" stroke="#e9a94a" stroke-width="1.700" />
+        <circle cx="60" cy="187" r="3" fill="#ffd879" />
+      </g>
+    </defs>
+  </svg>
+
+  <header class="noche" id="inicio">
+    <div class="escena" aria-hidden="true"></div>
+    <div class="escena clara" aria-hidden="true"></div>
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <div class="niebla" aria-hidden="true"></div>
+    <div class="niebla lejos" aria-hidden="true"></div>
+    <canvas id="viento" aria-hidden="true"></canvas>
+    <div class="velo" aria-hidden="true"></div>
+
+    <button id="sobre" type="button" aria-label="Abrir la carta para Tefy">
+      <span class="s-luz"></span><span class="s-fondo"></span><span class="s-solapa"></span>
+      <span class="s-carta"></span>
+      <span class="s-frente"></span><span class="s-nombre">Para Tefy</span>
+      <span class="s-lacre"><i></i><i></i><svg viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 12c8 11 12 17 12 24a12 12 0 0 1-24 0c0-7 4-13 12-24z" fill="#ffe7b0" />
+        </svg></span>
+      <span class="s-toca">Toca el sello</span>
+    </button>
+    <h1>Para la señis <span class="junto">Tefy <span class="carita">:3</span></span></h1>
+    <div id="prender">
+      <span class="halo"></span>
+      <div class="farol">
+        <div class="cuerpo">
+          <img src="farol.webp" width="1024" height="1536" alt="" draggable="false"><i class="flama"></i>
+          <button id="tirador" type="button" aria-label="Tirar de la anilla para encender el farol">
+            <span class="cuerda"></span>
+            <svg class="anilla" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="23" r="13" fill="none" stroke="#5b300c" stroke-width="7.500" />
+              <circle cx="20" cy="23" r="13" fill="none" stroke="url(#laton)" stroke-width="5.500" />
+              <path d="M10 18a11.500 11.500 0 0 1 8-6" fill="none" stroke="#fffbe2" stroke-width="1.800"
+                stroke-linecap="round" />
+              <rect x="14" y="2" width="12" height="9" rx="3" fill="url(#laton)" stroke="#5b300c" />
+            </svg>
+          </button>
+          <svg class="rueda" viewBox="0 0 60 60" aria-hidden="true">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#c9862a" stroke-width="8"
+              stroke-dasharray="6.283 6.283" />
+            <circle cx="30" cy="30" r="21" fill="url(#laton)" stroke="#5b300c" stroke-width="1.500" />
+            <circle cx="30" cy="30" r="13.500" fill="#4a260d" />
+            <path d="M30 15v30M17 22.500l26 15M43 22.500l-26 15" stroke="#f2bd4b" stroke-width="3.500" />
+            <circle cx="30" cy="30" r="5" fill="#fff0b5" stroke="#5b300c" />
+          </svg>
+        </div>
+      </div>
+      <span id="pista" aria-hidden="true"><svg viewBox="0 0 48 56">
+          <path d="M43 8C27 5 11 14 13 47M4 37c4 3 7 7 9 12 2-5 5-9 10-12" />
+        </svg>Tira</span>
+    </div>
+    <p id="aviso" class="solo-lector" aria-live="polite"></p>
+    <a class="bajar" href="#sentido" aria-label="Continuar"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4v15M5.500 13l6.500 6.500 6.500-6.500" />
+      </svg></a>
+  </header>
+  <canvas id="chispas" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="aire" aria-hidden="true"><canvas id="cielo"></canvas></div>
+    <section id="sentido" class="sentido">
+      <p class="frase">¿Te acuerdas de cuando faltaba un montón para que llegara Navidad? Y mira, ya estamos en
+        diciembre otra vez.</p>
+    </section>
+
+    <section class="barrio" aria-labelledby="t-barrio">
+      <div class="encima">
+        <h2 id="t-barrio">Me acordé de ti</h2>
+        <p id="ventana" aria-live="polite"></p>
+      </div>
+      <div class="pueblo" id="pueblo"></div>
+    </section>
+
+    <section class="sobrina">
+      <div class="faroles" aria-hidden="true">
+        <svg class="farol encendido grande" viewBox="0 0 120 200">
+          <circle class="aura" cx="60" cy="108" r="118" fill="url(#aura)" />
+          <path class="hilo" d="M60 4V-400" />
+          <use href="#farol" />
+          <g class="fuego">
+            <path d="M60 84c13 17 18 26 18 37a18 18 0 0 1-36 0c0-11 5-20 18-37z" fill="#fff0b8" />
+            <path d="M60 108c6 8 8 12 8 17a8 8 0 0 1-16 0c0-5 2-9 8-17z" fill="#fff" />
+          </g>
+          <use href="#adorno" />
+        </svg>
+        <svg class="farol encendido chico" viewBox="0 0 120 200">
+          <circle class="aura" cx="60" cy="108" r="118" fill="url(#aura)" />
+          <path class="hilo" d="M60 4V-400" />
+          <use href="#farol" />
+          <g class="fuego">
+            <path d="M60 84c13 17 18 26 18 37a18 18 0 0 1-36 0c0-11 5-20 18-37z" fill="#fff0b8" />
+            <path d="M60 108c6 8 8 12 8 17a8 8 0 0 1-16 0c0-5 2-9 8-17z" fill="#fff" />
+          </g>
+          <use href="#adorno" />
+        </svg>
+      </div>
+      <div>
+        <h2>¿Sabes qué me gusta de cómo quieres a tu sobrinita?</h2>
+        <p>Que seguro, cuando sea grande, tú vas a estar en un montón de sus recuerdos favoritos.</p>
+      </div>
+    </section>
+
+    <section class="articulo">
+      <h2>Esta parte la he leído varias veces</h2>
+      <div class="mesa">
+        <article>
+          <p class="revista">Multidisciplinary Latin American Journal<br>Volumen 4, número 2, julio de 2026</p>
+          <h3>Evaluación psicológica forense integral en víctimas de abuso sexual infantil (5-9 años) en Ecuador:
+            protocolos estándar, prevención de mala praxis y validez ecológica contextual</h3>
+          <p class="autores">Andrés Ramiro Cueva-Pico, <mark>Stefany Verona Morales-Carrión</mark>, Axel Aren
+            Zambrano-Acosta, Gina Roxana Arias-Murillo</p>
+          <p class="cita">Páginas 222 a 234<br>doi.org/10.62131/MLAJ-V4-N2-014</p>
+        </article>
+        <div>
+          <p class="grande">Stefany Verona Morales-Carrión.</p>
+          <p>De todo el artículo, esa sigue siendo mi parte favorita.</p>
+          <p>Qué orgullo ver tu nombre ahí, señis. Espero que tú también te des crédito por todo lo que te costó llegar
+            hasta aquí.</p>
+          <a class="enlace" href="https://mlaj-revista.org/index.php/journal/article/view/203/693" target="_blank"
+            rel="noopener">Volver a leerlo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metas">
+      <h2>Para diciembre de 2027</h2>
+      <p>¿Qué te gustaría poder contarle a la Tefy de hoy?</p>
+      <form id="metas" autocomplete="off">
+        <label><svg class="farol" viewBox="0 0 120 200" aria-hidden="true">
+            <use href="#farol" />
+          </svg><span>Una meta</span><input name="m1" maxlength="90"></label>
+        <label><svg class="farol" viewBox="0 0 120 200" aria-hidden="true">
+            <use href="#farol" />
+          </svg><span>Otra más</span><input name="m2" maxlength="90"></label>
+        <label><svg class="farol" viewBox="0 0 120 200" aria-hidden="true">
+            <use href="#farol" />
+          </svg><span>Y una por puro gusto</span><input name="m3" maxlength="90"></label>
+      </form>
+      <p id="guardado" aria-live="polite">Se guardan en este navegador.</p>
+    </section>
+
+    <section class="amanecer">
+      <div class="carta">
+        <h2>Feliz Navidad, señis</h2>
+        <p>Tefy, a veces a las personas se les pasa decirte lo importante que eres para ellas, pero eso no quita el
+          hecho de que eres alguien especial en sus vidas.</p>
+        <p>De cora, espero que el próximo año te dé un montón de razones para llegar a casa y, ni bien entres, soltar un
+          “¡Adivinen qué!”.</p>
+        <p>Y cuando te pase, espero estar ahí para escucharte y alegrarme contigo.</p>
+        <p class="firma">Un abrazo <span class="junto">grandote :3</span></p>
+      </div>
+      <div class="horizonte" aria-hidden="true"><img src="alba.webp" width="1672" height="941" loading="lazy" alt=""><i
+          class="resplandor"></i><svg class="aves" viewBox="0 0 200 80">
+          <path d="M10 40q12-14 22 0 10-14 22 0M80 20q10-12 18 0 8-12 18 0M130 52q9-10 16 0 7-10 16 0" />
+        </svg><svg class="aves dos" viewBox="0 0 200 80">
+          <path
+            d="M14 22q10-12 18 0 8-12 18 0M58 44q10-12 18 0 8-12 18 0M104 28q9-10 16 0 7-10 16 0M146 56q9-10 16 0 7-10 16 0" />
+        </svg><svg class="aves tres" viewBox="0 0 200 80">
+          <path d="M40 30q11-13 20 0 9-13 20 0M112 50q10-12 18 0 8-12 18 0" />
+        </svg></div>
+    </section>
+  </main>
+  <script src="barrio.js?v=8"></script>
+  <script src="app.js?v=9"></script>
+</body>
+
+</html>

@@ -1,0 +1,273 @@
+/* Pueblo navideño. --u es la unidad de escala: 1% del ancho del pueblo */
+#pueblo.pueblo {
+  --u: 1cqw;
+  --cruz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23fff6d0'/%3E%3Cstop offset='.35' stop-color='%23ffdf8a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffc45a' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='50' cy='50' r='34' fill='url(%23g)'/%3E%3Cpath d='M50 0Q53 46 100 50Q53 54 50 100Q47 54 0 50Q47 46 50 0Z' fill='%23fffdf0'/%3E%3C/svg%3E");
+  --borde: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  display: block;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: clamp(500px, 55vw, 850px);
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+  overflow: clip visible;
+}
+#pueblo::before, #pueblo::after { content: none; display: none; }
+
+#pueblo .b-fondo, #pueblo .b-efectos, #pueblo .b-rafaga {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#pueblo .b-fondo {
+  background: url("barrio.webp") center / 100% 100% no-repeat;
+  -webkit-mask-image: var(--borde);
+  mask-image: var(--borde);
+}
+#pueblo .b-efectos { z-index: 1; }
+
+/* ---------- Ventanas ---------- */
+#pueblo button {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 3;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(44px, calc(var(--u) * 5.5), 104px);
+  height: clamp(44px, calc(var(--u) * 5.5), 92px);
+  translate: -50% -50%;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#pueblo button::before, #pueblo button::after, #pueblo button i {
+  all: unset;
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+/* Halo que palpita */
+#pueblo button::before {
+  inset: -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, .8), rgba(255, 170, 60, .42) 45%, rgba(255, 140, 30, 0));
+  opacity: .7;
+  animation: b-halo 3.2s ease-in-out calc(var(--i) * -1.37s) infinite;
+}
+/* Onda que se expande */
+#pueblo button i {
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 58%, rgba(255, 214, 130, .85) 80%, transparent);
+  opacity: 0;
+  animation: b-onda 3.2s ease-out calc(var(--i) * -1.37s) infinite;
+}
+/* Estrella que invita a pulsar */
+#pueblo button::after {
+  inset: 8%;
+  background: var(--cruz) center / contain no-repeat;
+  transition: opacity .5s, scale .5s;
+  animation: b-estrella 2.4s ease-in-out calc(var(--i) * -.83s) infinite;
+}
+#pueblo button:hover::after { scale: 1.25; }
+#pueblo button:active::after { scale: .8; }
+#pueblo button:focus-visible {
+  outline: 3px solid #fffbe6;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px rgba(60, 25, 10, .75);
+}
+#pueblo button.si::before { animation: none; opacity: .85; transform: scale(1.05); }
+#pueblo button.si i { animation: none; opacity: 0; }
+#pueblo button.si::after { animation: none; opacity: 0; scale: 1.8; }
+
+/* ---------- Efectos ---------- */
+#pueblo .b-p {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  border-radius: 50%;
+  animation: var(--t) ease-in-out var(--d) infinite;
+}
+#pueblo .b-astro {
+  width: calc(3.5px * var(--s));
+  height: calc(3.5px * var(--s));
+  background: #fff8e0;
+  opacity: .8;
+  animation-name: b-titilar;
+}
+#pueblo .b-cruz {
+  width: calc(17px * var(--s));
+  height: calc(17px * var(--s));
+  background: var(--cruz) center / contain no-repeat;
+}
+#pueblo .b-humo {
+  width: calc(var(--u) * 3.4 * var(--s));
+  height: calc(var(--u) * 3 * var(--s));
+  background: radial-gradient(closest-side, rgba(238, 230, 236, .75), rgba(222, 214, 228, .32) 55%, transparent);
+  opacity: .2;
+  animation-name: b-humo;
+  animation-timing-function: linear;
+}
+#pueblo .b-cable { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pueblo .b-cable path {
+  fill: none;
+  stroke: rgba(45, 30, 25, .7);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+#pueblo .b-cable.b-movil { display: none; }
+#pueblo .b-foco {
+  width: clamp(14px, calc(var(--u) * 1.6), 26px);
+  height: clamp(14px, calc(var(--u) * 1.6), 26px);
+  background: radial-gradient(closest-side, #fffdf0 12%, var(--c) 28%, transparent);
+  opacity: .9;
+  animation-name: b-foco;
+}
+#pueblo .b-farol {
+  width: calc(var(--u) * 11);
+  height: calc(var(--u) * 11);
+  background: radial-gradient(closest-side, rgba(255, 240, 190, .85), rgba(255, 190, 90, .38) 28%, rgba(255, 160, 60, .12) 62%, transparent);
+  opacity: .8;
+  animation-name: b-farol;
+}
+#pueblo .b-brillo {
+  width: calc(var(--u) * 3 * var(--s));
+  height: calc(var(--u) * 1 * var(--s));
+  background: radial-gradient(closest-side, rgba(255, 248, 215, .95), rgba(255, 205, 110, .45) 40%, transparent);
+  opacity: .5;
+  animation-name: b-brillo;
+}
+#pueblo .b-petalo {
+  width: calc(max(7px, var(--u) * .65) * var(--s));
+  height: calc(max(5px, var(--u) * .48) * var(--s));
+  border-radius: 80% 10% 80% 20%;
+  background: linear-gradient(120deg, #ff9ed2, #d92d86);
+  opacity: .9;
+  animation-name: b-petalo;
+  animation-timing-function: linear;
+}
+#pueblo .b-luz {
+  width: clamp(11px, calc(var(--u) * 1), 16px);
+  height: clamp(11px, calc(var(--u) * 1), 16px);
+  background: radial-gradient(closest-side, #fffde0 18%, rgba(240, 235, 110, .6) 40%, transparent);
+  opacity: .7;
+  animation-name: b-luz;
+}
+
+/* ---------- Ráfaga final ---------- */
+#pueblo .b-rafaga {
+  display: none;
+  z-index: 2;
+  overflow: hidden;
+  -webkit-mask-image: var(--borde);
+  mask-image: var(--borde);
+}
+#pueblo.todas:not(.b-previo) .b-rafaga { display: block; }
+#pueblo .b-rafaga::before, #pueblo .b-rafaga::after { content: ""; position: absolute; opacity: 0; }
+#pueblo .b-rafaga::before {
+  inset: -30%;
+  background: radial-gradient(closest-side, rgba(255, 244, 200, .9), rgba(255, 200, 90, .5) 45%, transparent);
+  animation: b-rafaga 2.8s ease-out both;
+}
+#pueblo .b-rafaga::after {
+  inset: -20% 25%;
+  background: radial-gradient(closest-side, rgba(255, 250, 220, .85), rgba(255, 215, 120, .4) 50%, transparent);
+  animation: b-barrido 2.4s ease-in-out .25s both;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes b-halo {
+  0%, 100% { opacity: .4; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes b-onda {
+  0% { opacity: 0; transform: scale(.45); }
+  25% { opacity: .8; }
+  80%, 100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes b-estrella {
+  0%, 100% { opacity: .55; transform: scale(.6) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(8deg); }
+}
+@keyframes b-titilar {
+  0%, 100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes b-humo {
+  0% { opacity: 0; transform: scale(.3); }
+  12% { opacity: .75; }
+  35% { transform: translate(calc(var(--u) * 2), calc(var(--u) * (-2.2 + var(--o) * .3))) scale(1) rotate(20deg); }
+  65% { opacity: .4; transform: translate(calc(var(--u) * 5.8), calc(var(--u) * (-3.6 - var(--o) * .4))) scale(1.7) rotate(45deg); }
+  100% { opacity: 0; transform: translate(calc(var(--u) * 11), calc(var(--u) * -5)) scale(2.5) rotate(70deg); }
+}
+@keyframes b-foco {
+  0%, 100% { opacity: .4; transform: scale(.75); }
+  45% { opacity: 1; transform: scale(1.1); }
+  55% { opacity: 1; transform: scale(1.4); }
+  65% { opacity: .85; transform: scale(1); }
+}
+@keyframes b-farol {
+  0%, 100% { opacity: .75; transform: scale(1); }
+  18% { opacity: .95; transform: scale(1.05); }
+  23% { opacity: .55; }
+  28% { opacity: .9; }
+  55% { opacity: 1; transform: scale(1.1); }
+  72% { opacity: .65; transform: scale(.98); }
+  77% { opacity: .92; }
+}
+@keyframes b-brillo {
+  0%, 100% { opacity: 0; transform: translateX(calc(var(--u) * -.6)) scale(.5); }
+  50% { opacity: .9; transform: scale(1.1); }
+}
+@keyframes b-petalo {
+  0% { opacity: 0; transform: rotate(0); }
+  8% { opacity: .95; }
+  28% { transform: translate(calc(var(--u) * 2), calc(var(--u) * 2.4)) rotate(95deg) rotateX(50deg); }
+  52% { transform: translate(calc(var(--u) * 1.2), calc(var(--u) * 5.6)) rotate(170deg) rotateX(10deg); }
+  78% { opacity: .9; transform: translate(calc(var(--u) * 4), calc(var(--u) * 9)) rotate(280deg) rotateX(55deg); }
+  100% { opacity: 0; transform: translate(calc(var(--u) * 4.8), calc(var(--u) * 12)) rotate(370deg); }
+}
+@keyframes b-luz {
+  0%, 100% { opacity: .1; transform: none; }
+  20% { opacity: 1; transform: translate(calc(var(--u) * var(--o) * 1.8), calc(var(--u) * -1.6)); }
+  40% { opacity: .25; transform: translate(calc(var(--u) * var(--o) * 3.2), calc(var(--u) * .2)); }
+  60% { opacity: 1; transform: translate(calc(var(--u) * var(--o) * 1.4), calc(var(--u) * 1.5)); }
+  80% { opacity: .5; transform: translate(calc(var(--u) * var(--o) * -1.5), calc(var(--u) * -.6)); }
+}
+@keyframes b-rafaga {
+  0% { opacity: 0; transform: scale(.15); }
+  30% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes b-barrido {
+  0% { opacity: 0; transform: translateX(-140%); }
+  50% { opacity: .8; }
+  100% { opacity: 0; transform: translateX(140%); }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 700px) {
+  #pueblo.pueblo { --u: 1.6cqw; height: auto; aspect-ratio: 1122 / 1402; }
+  #pueblo .b-fondo { background-image: url("barrio-movil.webp"); }
+  #pueblo button, #pueblo .b-p { left: var(--mx); top: var(--my); }
+  #pueblo .b-cable.b-ancho { display: none; }
+  #pueblo .b-cable.b-movil { display: block; }
+}
+
+/* ---------- Pausa y movimiento reducido ---------- */
+#pueblo.b-pausa *, #pueblo.b-pausa *::before, #pueblo.b-pausa *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  #pueblo *, #pueblo *::before, #pueblo *::after { animation: none !important; transition: none !important; }
+  #pueblo .b-petalo, #pueblo.todas .b-rafaga { display: none !important; }
+}
